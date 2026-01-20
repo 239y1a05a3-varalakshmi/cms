@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="UTF-8">
+<title>HealthCare-Clinic Management</title>
+<style>
+body{
+font-family: Arial;
+margin:0;
+}
+nav{
+background:blue;
+color:white;
+padding:10px;
+display:flex;
+justify-content:space-between;
+}
+nav a{
+color:white;
+margin:0 8px;
+text-decoration:none;
+cursor:pointer;
+}
+section{
+display:none;
+padding:20px;
+}
+.active{
+display:block;
+}
+.card{
+border:1px aquamarine;
+padding:10px;
+margin:10px 0;
+}
+button{
+background:#0a7c7c;
+color:white;
+border:none;
+padding:6px 12px;
+cursor:pointer;
+}
+input,select,textarea{
+padding:6px;
+width:220px;
+}
+table{
+border-collapse:collapse;
+}
+td,th{
+border:1px solid #999;
+padding:6px;
+}
+footer{
+background:red;
+color:white;
+text-align:center;
+padding:10px;
+}
+</style>
+</head>
+<body>
+<nav>
+<b> HealthCare Clinic</b>
+<div>
+<a onclick="showPage('home')">Home</a>
+<a onclick="showPage('doctors')">Doctors</a>
+<a onclick="showPage('appointments')">Appointments</a>
+<a onclick="showPage('about')">About</a>
+<a onclick="showPage('contact')">Contact</a>
+<a onclick="showPage('login')" id="loginBtn">Login</a>
+<a onclick="logout()" id="logoutBtn" style="display:none;">Logout</a>
+</div>
+</nav>
+<section id="home" class="active">
+<h2>Welcome to HealthCare Clinic</h2>
+<img src="https://www.shutterstock.com/image-vector/clinic-logo-butterfly-health-600nw-2553935777.jpg" width="400" height="300">
+</section>
+<section id="signup">
+<h2>Patient Signup</h2>
+<input id="sname" placeholder="Full Name"><br><br>
+<input id="semail" placeholder="Email"><br><br>
+<input id="sphone" placeholder="Contact Number"><br><br>
+<input id="spass" type="password" placeholder="Password"><br><br>
+<input id="scpass" type="password" placeholder="Confirm Password"><br><br>
+<button onclick="signup()">Signup</button>
+</section>
+<section id="doctors">
+<h2>Our Doctors</h2>
+
+<div class="card">
+<b>Dr. Ravi</b><br>
+Specialization: Cardiology<br>
+Experience: 9 years<br>
+Available: Yes
+</div>
+
+<div class="card">
+<b>Dr. Akil</b><br>
+Specialization: Gynecology<br>
+Experience: 8 years<br>
+Available: Yes
+</div>
+
+<div class="card">
+<b>Dr. Kumari</b><br>
+Specialization: Orthopedic<br>
+Experience: 10 years<br>
+Available: No
+</div>
+</section>
+<section id="appointments">
+<h2>Book Appointment</h2>
+
+<input id="pname" placeholder="Patient Name"><br><br>
+
+<select id="doctor">
+<option>Select Doctor</option>
+<option>Dr. Ramesh</option>
+<option>Dr. Anitha</option>
+<option>Dr. Kumar</option>
+</select><br><br>
+
+<input type="date" id="date"><br><br>
+<input type="time" id="time"><br><br>
+<textarea id="reason" placeholder="Reason"></textarea><br><br>
+
+<button onclick="bookAppointment()">Book</button>
+
+<h3>My Appointments</h3>
+<table>
+<tr>
+<th>Name</th><th>Doctor</th><th>Date</th><th>Time</th><th>Action</th>
+</tr>
+<tbody id="apptList"></tbody>
+</table>
+</section>
+
+<section id="about">
+<h2>About HealthCare Clinic</h2>
+<p>Founded in 2001, HealthCare Clinic provides quality medical services.</p>
+<p>Mission: Quality Healthcare</p>
+<p>Services: General, Cardiology, Ortho, Gynecology,psychology</p>
+</section>
+
+<section id="contact">
+<h2>Contact Us</h2>
+<input placeholder="Name"><br><br>
+<input placeholder="Email"><br><br>
+<textarea placeholder="Message"></textarea><br><br>
+<button onclick="alert('Message sent successfully')">Send</button>
+</section>
+
+<footer>
+HealthCare Clinic, Kadapa<br>
+Mon-Sat: 9AM-8PM<br>
+ 9876543256 |  healthclinic@gmail.com<br>
+ 2026 HealthCare
+</footer>
+</body>
+</html>
